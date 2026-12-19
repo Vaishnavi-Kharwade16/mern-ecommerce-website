@@ -1,5 +1,7 @@
+
 import { createContext, useContext, useState, useEffect } from "react";
 import axios from "axios";
+import { API_URL } from "../api";
 
 const AuthContext = createContext(null);
 
@@ -29,7 +31,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem(FAVS_KEY, JSON.stringify(favorites));
   }, [favorites]);
 
- const saveSession = (data) => {
+  const saveSession = (data) => {
     console.log("Exact backend data arrived:", data);
     const user = data?.user || data?.data?.user || null;
     const token = data?.token || data?.data?.token || null;
@@ -54,21 +56,33 @@ export const AuthProvider = ({ children }) => {
 
   const signUp = async ({ name, email, password }) => {
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/signup", { name, email, password });
+      const res = await axios.post(
+        `${API_URL}/api/auth/signup`,
+        { name, email, password }
+      );
       saveSession(res.data);
       return { success: true };
     } catch (err) {
-      return { success: false, error: err.response?.data?.error || "Signup failed." };
+      return {
+        success: false,
+        error: err.response?.data?.error || "Signup failed."
+      };
     }
   };
 
   const signIn = async ({ email, password }) => {
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/signin", { email, password });
+      const res = await axios.post(
+        `${API_URL}/api/auth/signin`,
+        { email, password }
+      );
       saveSession(res.data);
       return { success: true };
     } catch (err) {
-      return { success: false, error: err.response?.data?.error || "Sign in failed." };
+      return {
+        success: false,
+        error: err.response?.data?.error || "Sign in failed."
+      };
     }
   };
 
@@ -81,7 +95,9 @@ export const AuthProvider = ({ children }) => {
     setFavorites((prev) => {
       const id = product.id || product._id;
       const exists = prev.find((p) => p.id === id);
-      return exists ? prev.filter((p) => p.id !== id) : [...prev, { ...product, id }];
+      return exists
+        ? prev.filter((p) => p.id !== id)
+        : [...prev, { ...product, id }];
     });
   };
 
@@ -92,7 +108,17 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user: session?.user || null, token, signUp, signIn, signOut, favorites, toggleFavorite, isFavorite, isAdmin }}
+      value={{
+        user: session?.user || null,
+        token,
+        signUp,
+        signIn,
+        signOut,
+        favorites,
+        toggleFavorite,
+        isFavorite,
+        isAdmin
+      }}
     >
       {children}
     </AuthContext.Provider>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
+import { API_URL } from "../api";
 
 const initialForm = {
   name: "",
@@ -40,7 +41,7 @@ const InsertProduct = () => {
 
     try {
       await axios.post(
-        "http://localhost:5000/api/products",
+        `${API_URL}/api/products`,
         {
           ...formData,
           price: Number(formData.price),

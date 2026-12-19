@@ -25,7 +25,7 @@
 
 //   useEffect(() => {
 //     axios
-//       .get("http://localhost:5000/api/products")
+//      
 //       .then((res) => {
 //         setProducts(res.data);
 //         setLoading(false);
@@ -85,6 +85,7 @@ import Slideshow from "../components/Slideshow";
 import ProductCard from "../components/ProductCard";
 import { useAuth } from "../context/AuthContext";
 import OrderHistory from "./OrderHistory";
+import { API_URL } from "../api";
 
 const Home = () => {
   const { isAdmin } = useAuth();
@@ -93,7 +94,7 @@ const Home = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/products")
+      .get(`${API_URL}/api/products`)
       .then((res) => {
         setProducts(res.data);
         setLoading(false);

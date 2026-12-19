@@ -3,6 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { useAuth } from "../context/AuthContext";
+import { API_URL } from "../api";
 
 const initialForm = {
   name: "",
@@ -37,7 +38,7 @@ const ListProducts = () => {
   const fetchProducts = async () => {
     setLoading(true);
     try {
-      const res = await axios.get("http://localhost:5000/api/products");
+      const res = await axios.get(`${API_URL}/api/products`);
       setProducts(res.data);
     } catch (err) {
       console.error(err);
@@ -79,7 +80,7 @@ const ListProducts = () => {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/products/${editing._id}`,
+        `${API_URL}/api/products/${editing._id}`,
         {
           ...formData,
           price: Number(formData.price),
@@ -107,7 +108,7 @@ const ListProducts = () => {
     if (!window.confirm("Are you sure you want to delete this product?")) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/products/${id}`, {
+      await axios.delete(`${API_URL}/api/products/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setStatus({ type: "success", message: "Product deleted successfully." });

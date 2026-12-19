@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
+import { API_URL } from "../api";
 
 const OrderHistory = () => {
   const { user, token } = useAuth();
@@ -13,7 +14,7 @@ const OrderHistory = () => {
     if (!user || !token) return;
 
     axios
-      .get("http://localhost:5000/api/orders/my-orders", {
+      .get(`${API_URL}/api/orders/my-orders`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
