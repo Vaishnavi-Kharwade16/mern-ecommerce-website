@@ -9,7 +9,7 @@ const products = [
     rating: 4,
     reviews: 128,
     badge: "Bestseller",
-    image: "src/assets/watch.jpg",
+    image: "/images/watch.jpg",
   },
   {
     id: "2",
@@ -20,7 +20,7 @@ const products = [
     rating: 5,
     reviews: 342,
     badge: "New",
-    image: "src/assets/headphone.jpg",
+    image: "/images/headphone.jpg",
   },
   {
     id: "3",
@@ -31,7 +31,7 @@ const products = [
     rating: 5,
     reviews: 203,
     badge: "Popular",
-    image: "src/assets/coffee.jpg",
+    image: "/images/coffee.jpg",
   },
   {
     id: "4",
@@ -42,7 +42,7 @@ const products = [
     rating: 4,
     reviews: 89,
     badge: null,
-    image: "src/assets/wool_beanie.jpg",
+    image: "/images/wool_beanie.jpg",
   },
   {
     id: "5",
@@ -53,7 +53,7 @@ const products = [
     rating: 4,
     reviews: 112,
     badge: "Sale",
-    image: "src/assets/leather_wallet.jpg",
+    image: "/images/leather_wallet.jpg",
   },
   {
     id: "6",
@@ -64,7 +64,7 @@ const products = [
     rating: 5,
     reviews: 203,
     badge: "Popular",
-    image: "src/assets/coffee_mug.jpg",
+    image: "/images/coffee_mug.jpg",
   },
   {
     id: "7",
@@ -75,7 +75,7 @@ const products = [
     rating: 4,
     reviews: 76,
     badge: "New",
-    image: "src/assets/sunglasses.jpg",
+    image: "/images/sunglasses.jpg",
   },
   {
     id: "8",
@@ -86,7 +86,7 @@ const products = [
     rating: 5,
     reviews: 334,
     badge: "Bestseller",
-    image: "src/assets/running_shoes.jpg",
+    image: "/images/running_shoes.jpg",
   },
   {
     id: "9",
@@ -97,7 +97,7 @@ const products = [
     rating: 4,
     reviews: 156,
     badge: "Sale",
-    image: "src/assets/charging_pad.jpg",
+    image: "/images/charging_pad.jpg",
   },
   {
     id: "10",
@@ -108,7 +108,7 @@ const products = [
     rating: 5,
     reviews: 89,
     badge: "New",
-    image: "src/assets/scented_candle.jpg",
+    image: "/images/scented_candle.jpg",
   },
 ];
 
